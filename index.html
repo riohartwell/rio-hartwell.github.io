@@ -104,6 +104,8 @@ textarea{min-height:110px;resize:vertical}
 button{background:var(--red);color:var(--paper);padding:.85rem 1.8rem;border:none;border-radius:var(--radius-sm);font-size:.92rem;font-weight:600;font-family:var(--font-sans);cursor:pointer;transition:background var(--dur-base);margin-top:.25rem;align-self:flex-start}
 button:hover{background:var(--red-bright)}
 button:active{background:var(--red-deep)}
+.form-error{color:var(--red);font-family:var(--font-sans);font-size:.85rem;max-width:60ch}
+.form-error a{color:inherit;font-weight:500}
 .sent{padding:1.25rem 0;max-width:60ch}
 .sent-head{font-size:1.5rem;color:var(--text-strong);font-style:normal}
 .sent p + p{margin-top:.6rem;color:var(--text-body)}
@@ -231,7 +233,8 @@ button:active{background:var(--red-deep)}
   <div class="inner">
     <p class="close-lead">Send me a chapter and tell me where you are with the book. I'll read it and send back a page on what I'd do with it, along with options for scope and cost. I work on a flat project fee.</p>
 
-    <form id="inquiry">
+    <form id="inquiry" action="https://formspree.io/f/mvzqeeel" method="POST">
+      <input type="hidden" name="_subject" value="Manuscript inquiry — rio-hartwell.com" />
       <div class="row">
         <div>
           <label for="name">Name</label>
@@ -258,11 +261,12 @@ button:active{background:var(--red-deep)}
         <textarea id="message" name="message" placeholder="Field, stage, word count, and any dates you're working toward."></textarea>
       </div>
       <button type="submit">Send Message</button>
+      <p class="form-error" id="formError" hidden>That didn't send. Please try again, or write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
     </form>
 
     <div class="sent" id="sent" hidden>
       <p class="sent-head" id="sentHead">Thank you.</p>
-      <p>Your email program should have opened with the message ready to send. If it didn't, write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
+      <p>Your message is with me and I'll be in touch shortly. If you'd rather add anything in the meantime, write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
     </div>
 
     <div class="alt">
@@ -292,31 +296,38 @@ button:active{background:var(--red-deep)}
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Inquiry form — composes an email. No backend required.
-  // To use a form service instead, give the <form> an action/method
-  // and delete this handler.
+  // Inquiry form — posts to Formspree in the background so the visitor
+  // stays on the page. The form also carries action/method, so if this
+  // script never runs the browser falls back to a normal POST.
   var form = document.getElementById('inquiry');
+  var sent = document.getElementById('sent');
+  var sentHead = document.getElementById('sentHead');
+  var formError = document.getElementById('formError');
+  var button = form.querySelector('button[type="submit"]');
+
   form.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.FormData) return; // let the native POST carry it
     e.preventDefault();
+
     var name = form.name.value.trim();
-    var email = form.email.value.trim();
-    if (!name || !email) return;
-    var stage = form.stage.value;
-    var message = form.message.value.trim();
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    formError.hidden = true;
 
-    var body =
-      'Name: ' + name + '\n' +
-      'Email: ' + email + '\n' +
-      (stage ? 'Stage: ' + stage + '\n' : '') +
-      '\n' + message + '\n';
-
-    window.location.href = 'mailto:riohartwell@gmail.com'
-      + '?subject=' + encodeURIComponent('Manuscript inquiry — ' + name)
-      + '&body=' + encodeURIComponent(body);
-
-    document.getElementById('sentHead').textContent = 'Thank you, ' + name.split(' ')[0] + '.';
-    form.hidden = true;
-    document.getElementById('sent').hidden = false;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Formspree responded ' + res.status);
+      sentHead.textContent = 'Thank you, ' + name.split(' ')[0] + '.';
+      form.hidden = true;
+      sent.hidden = false;
+    }).catch(function () {
+      button.disabled = false;
+      button.textContent = 'Send Message';
+      formError.hidden = false;
+    });
   });
 })();
 </script>
