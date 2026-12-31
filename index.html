@@ -11,19 +11,36 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 /* One page, one typeface, one column. No build step. */
+:root {
+  /* The measure: the widest the column gets, about 76 characters. */
+  --measure: 29em;
+  /* The side margin: a tenth of the window on a tablet and up, less on a
+     phone (27px at 390px wide) so that a line holds about forty characters. */
+  --side: clamp(24px, 13vw - 24px, 10vw);
+}
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 body {
   margin: 0;
-  padding: clamp(48px, 10vw, 136px) clamp(24px, 10vw, 176px) clamp(64px, 10vw, 136px);
+  /* In a wide window the column sits as a text block sits on a right-hand
+     page: the left margin takes a third of the spare width and the right
+     margin takes the rest. */
+  padding: clamp(48px, 10vw, 136px) var(--side) clamp(64px, 10vw, 136px);
+  padding-left: max(var(--side), (100vw - var(--measure)) / 3);
   background: #ffffff;
   color: #000000;
-  font: clamp(20px, 5.4vw, 23px)/1.5 'EB Garamond', Georgia, 'Times New Roman', serif;
+  /* The faces after EB Garamond stand in while it loads, or if it never
+     does. They are close to it in width and x-height, so the lines move
+     little when it arrives. */
+  font: clamp(20px, 5.4vw, 23px)/1.5 'EB Garamond', Garamond, 'Hoefler Text', 'Times New Roman', Times, serif;
+  /* Figures fitted to their own widths, as in running text. The font's
+     default sets every figure on one width, for tables. */
+  font-variant-numeric: proportional-nums;
 }
 main {
-  max-width: 29em;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 0.8em;
@@ -53,6 +70,12 @@ li {
   padding-left: 1.5em;
   text-indent: -1.5em;
 }
+p,
+li {
+  /* Where the browser can, it keeps a last line from holding one word, such
+     as a year alone under its entry. */
+  text-wrap: pretty;
+}
 ul + p {
   margin-top: 1.2em;
 }
@@ -66,9 +89,11 @@ a:hover,
 a:focus-visible {
   text-decoration-color: #000000;
 }
+/* The focus ring sits close, so that it does not run into the words on
+   either side. */
 a:focus-visible {
   outline: 2px solid #000000;
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 cite {
   font-style: italic;
@@ -109,11 +134,44 @@ label:hover {
 #pick-edited:focus-visible ~ h2 label[for="pick-edited"],
 #pick-indexed:focus-visible ~ h2 label[for="pick-indexed"] {
   outline: 2px solid #000000;
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 #pick-edited:checked ~ #indexed,
 #pick-indexed:checked ~ #edited {
   display: none;
+}
+/* On paper: book sizes, one sheet, and no underlines, since a printed title
+   cannot be followed. The line over the list names only the list that is
+   printed. */
+@media print {
+  @page {
+    margin: 0.85in 1.25in;
+  }
+  body {
+    padding: 0;
+    font-size: 11pt;
+    line-height: 15pt;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  a {
+    text-decoration: none;
+  }
+  li {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  ul + p {
+    break-before: avoid;
+  }
+  .or,
+  #pick-edited:checked ~ h2 label[for="pick-indexed"],
+  #pick-indexed:checked ~ h2 label[for="pick-edited"] {
+    display: none;
+  }
 }
 </style>
 </head>
@@ -121,10 +179,10 @@ label:hover {
 <main>
 <h1>Rio A. Hartwell</h1>
 <p>I’m a nonfiction editor. I collaborate with authors on the book they want to write. I also advise clients on the publishing process, from choosing a press to navigating peer review. I understand the pressures of tenure and help my clients meet their deadlines.</p>
-<p>In other iterations of my life, I have been an acquisitions editor for Boydell &amp; Brewer and a doctoral candidate in history at Arizona State University. I earned a professional certificate in publishing and editing from the University of Chicago, and I remain a devotee of the <cite>Manual</cite>. I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
+<p>In other iterations of my life, I have been an acquisitions editor for <span class="nowrap">Boydell &amp;</span> Brewer and a doctoral candidate in history at Arizona State University. I earned a professional certificate in publishing and editing from the University of Chicago, and I remain a devotee of the <cite>Manual</cite>. I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
 <input class="pick" type="radio" name="books" id="pick-edited" aria-label="Books I’ve edited" checked>
 <input class="pick" type="radio" name="books" id="pick-indexed" aria-label="Books I’ve indexed">
-<h2>Some of the books I’ve <span class="nowrap"><label for="pick-edited">edited</label> / <label for="pick-indexed">indexed</label></span></h2>
+<h2>Some of the books I’ve <span class="nowrap"><label for="pick-edited">edited</label><span class="or"> / </span><label for="pick-indexed">indexed</label></span></h2>
 <ul id="edited">
 <li>Jane E. Calvert, <a href="https://global.oup.com/academic/product/penman-of-the-founding-9780197541692"><cite>Penman of the Founding: A Biography of John Dickinson</cite></a> (Oxford University Press, 2024)</li>
 <li>Céline Frigau Manning, <cite>Ecstatic Sounds: Music, Hypnosis and Medicine in the Nineteenth Century</cite> (University of Chicago Press, forthcoming)</li>
