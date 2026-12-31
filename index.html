@@ -79,6 +79,42 @@ cite i {
 .nowrap {
   white-space: nowrap;
 }
+/* The line over the books holds two words, "edited" and "indexed". Each is the
+   label of a radio button that sits off screen. The word in use reads as plain
+   text, the other reads as a link, and the list that is not chosen is hidden.
+   No script. */
+.pick {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+label {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #8f8f8f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+label:hover {
+  text-decoration-color: #000000;
+}
+#pick-edited:checked ~ h2 label[for="pick-edited"],
+#pick-indexed:checked ~ h2 label[for="pick-indexed"] {
+  text-decoration: none;
+  cursor: default;
+}
+#pick-edited:focus-visible ~ h2 label[for="pick-edited"],
+#pick-indexed:focus-visible ~ h2 label[for="pick-indexed"] {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+#pick-edited:checked ~ #indexed,
+#pick-indexed:checked ~ #edited {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -86,8 +122,10 @@ cite i {
 <h1>Rio A. Hartwell</h1>
 <p>I’m a nonfiction editor. I collaborate with authors on the book they want to write. I also advise clients on the publishing process, from choosing a press to navigating peer review. I understand the pressures of tenure and help my clients meet their deadlines.</p>
 <p>In other iterations of my life, I have been an acquisitions editor for Boydell &amp; Brewer and a doctoral candidate in history at Arizona State University. I earned a professional certificate in publishing and editing from the University of Chicago, and I remain a devout reader of <cite>The Chicago Manual of Style</cite>. I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
-<h2>Some of the books I’ve edited</h2>
-<ul>
+<input class="pick" type="radio" name="books" id="pick-edited" aria-label="Books I’ve edited" checked>
+<input class="pick" type="radio" name="books" id="pick-indexed" aria-label="Books I’ve indexed">
+<h2>Some of the books I’ve <span class="nowrap"><label for="pick-edited">edited</label> / <label for="pick-indexed">indexed</label></span></h2>
+<ul id="edited">
 <li>Jane E. Calvert, <a href="https://global.oup.com/academic/product/penman-of-the-founding-9780197541692"><cite>Penman of the Founding: A Biography of John Dickinson</cite></a> (Oxford University Press, 2024)</li>
 <li>Céline Frigau Manning, <cite>Ecstatic Sounds: Music, Hypnosis and Medicine in the Nineteenth Century</cite> (University of Chicago Press, forthcoming)</li>
 <li>Rachel Haidu, <a href="https://press.uchicago.edu/ucp/books/book/chicago/E/bo185079793.html"><cite>Each One Another: The Self in Contemporary Art</cite></a> (University of Chicago Press, 2023)</li>
@@ -95,7 +133,18 @@ cite i {
 <li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
 <li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
 <li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
-<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, forthcoming)</li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
+</ul>
+<ul id="indexed">
+<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> (Cambridge University Press, 2022)</li>
+<li>Katrina Smith Korfmacher, <a href="https://mitpress.mit.edu/books/bridging-silos"><cite>Bridging Silos: Collaborating for Environmental Health and Justice in Urban Communities</cite></a> (MIT Press, 2019)</li>
+<li>Alessandra La Rocca Link, <a href="https://global.oup.com/academic/product/the-iron-horse-in-indian-country-9780197674390"><cite>The Iron Horse in Indian Country: Native Americans and Railroads in the US West</cite></a> (Oxford University Press, 2025)</li>
+<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
+<li>Nora L. Rubel and Brett Krutzsch, eds., <a href="https://www.rutgersuniversitypress.org/blessings-beyond-the-binary/9781978838796"><cite>Blessings Beyond the Binary: <i>Transparent</i> and the Queer Jewish Family</cite></a> (Rutgers University Press, 2024)</li>
+<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
+<li>Sabrina Thomas, <a href="https://www.nebraskapress.unl.edu/nebraska/9781496200549/scars-of-war/"><cite>Scars of War: The Politics of Paternity and Responsibility for the Amerasians of Vietnam</cite></a> (University of Nebraska Press, 2021)</li>
+<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
 </ul>
 <p><a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
 </main>
