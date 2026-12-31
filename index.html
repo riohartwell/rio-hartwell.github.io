@@ -1,336 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rio Hartwell Editorial — Manuscripts into books</title>
-<meta name="description" content="Editorial work on academic books for humanities and social science scholars: proposal, development, peer review, copyedit, proofs, index." />
-<link rel="canonical" href="https://rio-hartwell.com/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Hartwell</title>
+<meta name="description" content="Rio Hartwell is a nonfiction editor who works with scholars on their books, from proposal to index.">
+<link rel="canonical" href="https://rio-hartwell.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   Rio Hartwell Editorial — v3 "University Press"
-   Achromatic ground, neutral ink, one oxblood mark.
-   Single file: no build step, no dependencies beyond the fonts.
-   ========================================================= */
-
-:root{
-  --paper:#FAFAFA; --paper-alt:#F1F2F3; --paper-card:#FFFFFF; --ink:#1A1A1C;
-  --red:#7A1F1A; --red-bright:#932A23; --red-deep:#5E1712;
-  --text-strong:#1A1A1C;
-  --text-body:rgba(26,26,28,.82);
-  --text-muted:rgba(26,26,28,.58);
-  --text-faint:rgba(26,26,28,.40);
-  --text-on-ink:#FAFAFA;
-  --text-on-ink-muted:rgba(250,250,250,.62);
-  --line-faint:rgba(26,26,28,.08);
-  --line-soft:rgba(26,26,28,.14);
-  --shadow-header:0 1px 0 rgba(26,26,28,.08);
-  --radius-sm:2px;
-  --font-serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --font-sans:'Public Sans',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-  --dur-base:.3s;
-  --col:820px;
-  --section-py-top:2.5rem;
-  --section-py-bottom:2.75rem;
+/* One page, one typeface, one column. No build step. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-serif);font-weight:400;font-size:1rem;line-height:1.65;color:var(--text-body);background:var(--paper);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-serif);font-weight:500;color:var(--text-strong);line-height:1.2;font-style:normal;text-align:left}
-a{color:var(--red)}
-a:hover{color:var(--red-bright)}
-
-/* Every section wrapper shares one 820px column, so all text sits on
-   one left spine. Reading measure is set on the text, never the wrapper. */
-.inner{max-width:var(--col);margin:0 auto}
-
-/* Header */
-.site-header{position:sticky;top:0;z-index:100;background:var(--paper);padding:1.1rem 5%;border-bottom:1px solid var(--line-soft);box-shadow:var(--shadow-header)}
-.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2rem}
-.wordmark{font-family:var(--font-sans);font-size:1.35rem;font-weight:600;letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
-.nav{display:flex;align-items:center;gap:1.75rem}
-.nav a{font-family:var(--font-sans);color:var(--text-muted);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;transition:color var(--dur-base)}
-.nav a:hover{color:var(--red)}
-.nav a.cta{background:var(--red);color:var(--paper);padding:.7rem 1.4rem;border-radius:var(--radius-sm);font-size:.88rem;font-weight:600;transition:background var(--dur-base)}
-.nav a.cta:hover{background:var(--red-bright);color:var(--paper)}
-
-/* Sections */
-section{padding:var(--section-py-top) 5% var(--section-py-bottom)}
-.band{background:var(--paper-alt)}
-.band + .band{border-top:1px solid var(--line-faint)}
-
-/* Hero */
-.hero h1{font-size:2.8rem;font-weight:400;line-height:1.2;letter-spacing:-.005em;margin-bottom:.9rem;text-wrap:pretty}
-.mark{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
-.hero p{font-size:1.15rem;color:var(--text-muted);max-width:62ch;line-height:1.6;text-wrap:pretty}
-
-/* Frame */
-.frame p{font-size:1.25rem;line-height:1.6;color:var(--text-strong);max-width:56ch;text-wrap:pretty}
-.frame p + p{margin-top:1.1rem;font-size:1.05rem;color:var(--text-muted)}
-
-/* Services — numbered sequence, no cards */
-.section-head{margin-bottom:1.75rem}
-.section-head h2{font-size:2rem;font-weight:500}
-.section-head p{color:var(--text-muted);font-size:1rem;margin-top:.4rem;max-width:58ch;text-wrap:pretty}
-.seq{border-top:1px solid var(--line-soft)}
-.seq-item{display:grid;grid-template-columns:3.5rem 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line-soft);align-items:start}
-.seq-num{font-family:var(--font-sans);font-size:.85rem;font-weight:600;color:var(--text-faint);font-variant-numeric:tabular-nums;padding-top:.45rem;transition:color var(--dur-base)}
-.seq-item:hover .seq-num{color:var(--red)}
-.seq-item h3{font-size:1.3rem;font-weight:500;margin-bottom:.45rem}
-.seq-body{display:flex;flex-direction:column;gap:.85rem}
-.seq-body p{font-size:.96rem;line-height:1.75;color:var(--text-body);max-width:64ch;text-wrap:pretty}
-
-/* About */
-.about h2{font-size:2rem;font-weight:500;margin-bottom:1.25rem}
-.about-body{display:flex;flex-direction:column;gap:1.05rem}
-.about-body p{font-size:1.02rem;line-height:1.8;color:var(--text-body);max-width:62ch;text-wrap:pretty}
-
-/* Fields */
-.fields h2{font-size:2rem;font-weight:500;margin-bottom:1.25rem}
-.fields p{font-size:1.02rem;line-height:1.8;color:var(--text-body);max-width:62ch;text-wrap:pretty}
-.fields p + p{margin-top:1.1rem;font-size:.98rem;color:var(--text-muted)}
-
-/* Close */
-.close-lead{font-size:1.15rem;line-height:1.65;color:var(--text-strong);margin-bottom:1.9rem;max-width:60ch;text-wrap:pretty}
-form{display:flex;flex-direction:column;gap:1rem;max-width:560px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);margin-bottom:.3rem;display:block;font-weight:500}
-input,select,textarea{width:100%;padding:.75rem;background:var(--paper-card);border:1px solid var(--line-soft);border-radius:var(--radius-sm);color:var(--ink);font-family:var(--font-sans);font-size:.92rem;transition:border-color var(--dur-base)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
-textarea{min-height:110px;resize:vertical}
-button{background:var(--red);color:var(--paper);padding:.85rem 1.8rem;border:none;border-radius:var(--radius-sm);font-size:.92rem;font-weight:600;font-family:var(--font-sans);cursor:pointer;transition:background var(--dur-base);margin-top:.25rem;align-self:flex-start}
-button:hover{background:var(--red-bright)}
-button:active{background:var(--red-deep)}
-.form-error{color:var(--red);font-family:var(--font-sans);font-size:.85rem;max-width:60ch}
-.form-error a{color:inherit;font-weight:500}
-.sent{padding:1.25rem 0;max-width:60ch}
-.sent-head{font-size:1.5rem;color:var(--text-strong);font-style:normal}
-.sent p + p{margin-top:.6rem;color:var(--text-body)}
-.alt{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line-soft);max-width:560px}
-.alt p{color:var(--text-muted);font-size:.85rem}
-.alt a{text-decoration:none;font-weight:500;font-family:var(--font-sans)}
-.alt a:hover{text-decoration:underline}
-
-/* Footer — ink colophon band */
-.site-footer{padding:1.5rem 5%;background:var(--ink)}
-.site-footer p{color:var(--text-on-ink-muted);font-family:var(--font-sans);font-size:.8rem}
-
-/* Scroll reveal — gated on a visible end state */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-@media (max-width:900px){
-  .row{grid-template-columns:1fr}
-  .seq-item{grid-template-columns:2.5rem 1fr;gap:1rem}
-  .nav a:not(.cta){display:none}
-  .hero h1{font-size:2.2rem}
+body {
+  margin: 0;
+  padding: clamp(48px, 10vw, 136px) clamp(24px, 10vw, 176px) clamp(64px, 10vw, 136px);
+  background: #ffffff;
+  color: #000000;
+  font: clamp(20px, 5.4vw, 23px)/1.5 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+main {
+  max-width: 29em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+h1 {
+  margin: 0 0 0.7em;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 46px);
+  line-height: 1.15;
+}
+h2 {
+  margin: 1.2em 0 0;
+  font: inherit;
+}
+p {
+  margin: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+li {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+ul + p {
+  margin-top: 1.2em;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+cite {
+  font-style: italic;
+}
+cite i {
+  font-style: normal;
+}
+.nowrap {
+  white-space: nowrap;
 }
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="wordmark">Rio Hartwell</div>
-    <nav class="nav">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#fields">Fields</a>
-      <a href="#contact" class="cta">Contact Me</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="inner">
-    <h1>Manuscripts into <span class="mark">books.</span></h1>
-    <p>I work with humanities and social science scholars on academic books, usually across several stages of one project and often over years.</p>
-  </div>
-</section>
-
-<section class="frame band reveal">
-  <div class="inner">
-    <p>Most editors take one stage of a book. I take the whole arc: proposal, development, peer review, copyedit, proofs, index. By the time I'm building your index, I've read the book more times than anyone but you.</p>
-    <p>I work to press schedules and tenure clocks, and I plan backward from the dates that matter.</p>
-  </div>
-</section>
-
-<section class="services reveal" id="services">
-  <div class="inner">
-    <div class="section-head">
-      <h2>Services</h2>
-      <p>Four stages, in the order a book meets them.</p>
-    </div>
-    <div class="seq">
-      <article class="seq-item">
-        <div class="seq-num">01</div>
-        <div>
-          <h3>Book Proposal Development</h3>
-          <div class="seq-body">
-            <p>A proposal has to do two things at once: convince an acquisitions editor there's a book here, and convince them it's a book for their list. I work on the framing, the field positioning, the sample chapters, and the cover letter. I'll help you get years of research down to two sentences an editor can repeat in an acquisitions meeting.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">02</div>
-        <div>
-          <h3>Manuscript Editing</h3>
-          <div class="seq-body">
-            <p>Development first: what the book is claiming, where the argument goes slack, which chapter is carrying weight the others should be sharing. Then line editing, sentence by sentence, working from your own words rather than replacing them with mine.</p>
-            <p>Much of my work is with scholars across Latin America and Europe, most often those writing in English out of Spanish, Portuguese, or French. For scholars writing in English as an additional language, what usually needs attention is syntax carried over from the first language, not vocabulary or fluency. I also know how tenure and publication requirements differ from one national system to another.</p>
-            <p>You get an editorial memo that lays out the revision plan in the order you'd do the work, with the changes that unlock other changes first. And you get a manuscript edited throughout: line work in the text, comments in the margins wherever the decision is yours to make.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">03</div>
-        <div>
-          <h3>Peer Review and Revision</h3>
-          <div class="seq-body">
-            <p>Two readers' reports come back and they don't agree. I help you sort what's binding from what's advisory, decide where to concede and where to hold your ground, and draft the response letter that goes back to the press. Then I work with you on the revisions themselves.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">04</div>
-        <div>
-          <h3>Copyediting, Proofreading, and Indexing</h3>
-          <div class="seq-body">
-            <p>Copyedits to press style, press-ready proofs, and indexes for scholarly and trade nonfiction. The press assigns a copyeditor after acceptance, but a manuscript that arrives clean at submission gives a reviewer one less reason to hesitate. An index is a reading of the book, not a list of its nouns. It should hold the arguments, not only the terms.</p>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="about band reveal" id="about">
-  <div class="inner">
-    <h2>About</h2>
-    <div class="about-body">
-      <p>I'm Rio Hartwell. Before I went freelance I worked in acquisitions at Boydell &amp; Brewer, reading proposals and deciding which ones went forward. That's still how I read a manuscript: with an eye on what an acquisitions editor, a peer reviewer, and eventually a reader will make of it. Those are the three people a book has to get past, in that order.</p>
-      <p>I came to editing through my own scholarship. I did doctoral work in American history at Arizona State, so I know the state most projects come to me in: years of research, and no reader yet who can tell the author what the book is. That's where I come in.</p>
-      <p>All of my work comes by referral, one author sending the next. Often that means several faculty in the same department, then several departments at the same university. The referrals cross borders, too: much of my work now is with scholars in Latin America and across Europe. It's why I pay attention to how differently tenure and publication requirements work from one national system to another, and why a manuscript written in English out of Spanish, Portuguese, or French gets edited for the syntax it carried over, not for the author's English.</p>
-      <p>I trained in the University of Chicago's Editing and Publishing program. The rest came from the books, six years of them now, most for university presses.</p>
-      <p>What I want is for the book to be better than it would have been, and for you to know at every stage what happens next: what the press needs, what the reviewers mean, what the tenure clock allows. You do the scholarship. I keep the book moving.</p>
-    </div>
-  </div>
-</section>
-
-<section class="fields reveal" id="fields">
-  <div class="inner">
-    <h2>Fields</h2>
-    <p>Books I've worked on are published or under contract with Cambridge, Chicago, Columbia, Illinois, NYU, Oxford, Rochester, and Yale.</p>
-    <p>Ethnography and forced migration. Latin American politics and policing. Religious studies and rhetoric. Postwar US Black history and social movements. Native American and Indigenous studies. Late-twentieth-century art history and visual culture, music and sound studies, literary and American studies, history of medicine, Jewish studies, and African and diasporic studies.</p>
-  </div>
-</section>
-
-<section class="close band reveal" id="contact">
-  <div class="inner">
-    <p class="close-lead">Send me a chapter and tell me where you are with the book. I'll read it and send back a page on what I'd do with it, along with options for scope and cost. I work on a flat project fee.</p>
-
-    <form id="inquiry" action="https://formspree.io/f/mvzqeeel" method="POST">
-      <input type="hidden" name="_subject" value="Manuscript inquiry — rio-hartwell.com" />
-      <div class="row">
-        <div>
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" required />
-        </div>
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
-        </div>
-      </div>
-      <div>
-        <label for="stage">Where you are with the book</label>
-        <select id="stage" name="stage">
-          <option value="">Select one...</option>
-          <option>Book Proposal Development</option>
-          <option>Manuscript Editing</option>
-          <option>Peer Review and Revision</option>
-          <option>Copyediting, Proofreading, and Indexing</option>
-          <option>Other / Not sure</option>
-        </select>
-      </div>
-      <div>
-        <label for="message">Tell me about the book</label>
-        <textarea id="message" name="message" placeholder="Field, stage, word count, and any dates you're working toward."></textarea>
-      </div>
-      <button type="submit">Send Message</button>
-      <p class="form-error" id="formError" hidden>That didn't send. Please try again, or write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
-    </form>
-
-    <div class="sent" id="sent" hidden>
-      <p class="sent-head" id="sentHead">Thank you.</p>
-      <p>Your message is with me and I'll be in touch shortly. If you'd rather add anything in the meantime, write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
-    </div>
-
-    <div class="alt">
-      <p>Prefer email? Reach me at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="inner">
-    <p>&copy; 2026 Rio Hartwell Editorial. All rights reserved.</p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  // Scroll reveal
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Inquiry form — posts to Formspree in the background so the visitor
-  // stays on the page. The form also carries action/method, so if this
-  // script never runs the browser falls back to a normal POST.
-  var form = document.getElementById('inquiry');
-  var sent = document.getElementById('sent');
-  var sentHead = document.getElementById('sentHead');
-  var formError = document.getElementById('formError');
-  var button = form.querySelector('button[type="submit"]');
-
-  form.addEventListener('submit', function (e) {
-    if (!window.fetch || !window.FormData) return; // let the native POST carry it
-    e.preventDefault();
-
-    var name = form.name.value.trim();
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    formError.hidden = true;
-
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function (res) {
-      if (!res.ok) throw new Error('Formspree responded ' + res.status);
-      sentHead.textContent = 'Thank you, ' + name.split(' ')[0] + '.';
-      form.hidden = true;
-      sent.hidden = false;
-    }).catch(function () {
-      button.disabled = false;
-      button.textContent = 'Send Message';
-      formError.hidden = false;
-    });
-  });
-})();
-</script>
+<main>
+<h1>Rio Hartwell</h1>
+<p>I am a nonfiction editor. I work with scholars on their books, from proposal to index.</p>
+<p>I worked in acquisitions at Boydell &amp; Brewer before I went freelance. I did my doctoral work in American history at Arizona State.</p>
+<h2>Books I’ve worked on</h2>
+<ul>
+<li>Jane E. Calvert, <cite>Penman of the Founding: A Biography of John Dickinson</cite> (Oxford University Press, 2024)</li>
+<li>Rachel Haidu, <cite>Each One Another: The Self in Contemporary Art</cite> (University of Chicago Press, 2023)</li>
+<li>Jason Ruiz, <cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite> (University of Texas Press, 2023)</li>
+<li>Stewart Weaver, <cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite> (Yale University Press, forthcoming)</li>
+</ul>
+<p>I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
+<p><a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
+</main>
 </body>
 </html>
