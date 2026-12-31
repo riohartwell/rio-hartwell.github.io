@@ -1,336 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rio Hartwell Editorial — Manuscripts into books</title>
-<meta name="description" content="Editorial work on academic books for humanities and social science scholars: proposal, development, peer review, copyedit, proofs, index." />
-<link rel="canonical" href="https://rio-hartwell.com/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Hartwell</title>
+<meta name="description" content="Rio Hartwell is a nonfiction editor who collaborates with authors on their books and advises on the publishing process.">
+<link rel="canonical" href="https://rio-hartwell.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   Rio Hartwell Editorial — v3 "University Press"
-   Achromatic ground, neutral ink, one oxblood mark.
-   Single file: no build step, no dependencies beyond the fonts.
-   ========================================================= */
-
-:root{
-  --paper:#FAFAFA; --paper-alt:#F1F2F3; --paper-card:#FFFFFF; --ink:#1A1A1C;
-  --red:#7A1F1A; --red-bright:#932A23; --red-deep:#5E1712;
-  --text-strong:#1A1A1C;
-  --text-body:rgba(26,26,28,.82);
-  --text-muted:rgba(26,26,28,.58);
-  --text-faint:rgba(26,26,28,.40);
-  --text-on-ink:#FAFAFA;
-  --text-on-ink-muted:rgba(250,250,250,.62);
-  --line-faint:rgba(26,26,28,.08);
-  --line-soft:rgba(26,26,28,.14);
-  --shadow-header:0 1px 0 rgba(26,26,28,.08);
-  --radius-sm:2px;
-  --font-serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --font-sans:'Public Sans',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-  --dur-base:.3s;
-  --col:820px;
-  --section-py-top:2.5rem;
-  --section-py-bottom:2.75rem;
+/* One page, one typeface, one column. No build step. */
+:root {
+  /* The measure: the widest the column gets, about 76 characters. */
+  --measure: 29em;
+  /* The side margin: a tenth of the window on a tablet and up, less on a
+     phone (27px at 390px wide) so that a line holds about forty characters. */
+  --side: clamp(24px, 13vw - 24px, 10vw);
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-serif);font-weight:400;font-size:1rem;line-height:1.65;color:var(--text-body);background:var(--paper);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-serif);font-weight:500;color:var(--text-strong);line-height:1.2;font-style:normal;text-align:left}
-a{color:var(--red)}
-a:hover{color:var(--red-bright)}
-
-/* Every section wrapper shares one 820px column, so all text sits on
-   one left spine. Reading measure is set on the text, never the wrapper. */
-.inner{max-width:var(--col);margin:0 auto}
-
-/* Header */
-.site-header{position:sticky;top:0;z-index:100;background:var(--paper);padding:1.1rem 5%;border-bottom:1px solid var(--line-soft);box-shadow:var(--shadow-header)}
-.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2rem}
-.wordmark{font-family:var(--font-sans);font-size:1.35rem;font-weight:600;letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
-.nav{display:flex;align-items:center;gap:1.75rem}
-.nav a{font-family:var(--font-sans);color:var(--text-muted);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;transition:color var(--dur-base)}
-.nav a:hover{color:var(--red)}
-.nav a.cta{background:var(--red);color:var(--paper);padding:.7rem 1.4rem;border-radius:var(--radius-sm);font-size:.88rem;font-weight:600;transition:background var(--dur-base)}
-.nav a.cta:hover{background:var(--red-bright);color:var(--paper)}
-
-/* Sections */
-section{padding:var(--section-py-top) 5% var(--section-py-bottom)}
-.band{background:var(--paper-alt)}
-.band + .band{border-top:1px solid var(--line-faint)}
-
-/* Hero */
-.hero h1{font-size:2.8rem;font-weight:400;line-height:1.2;letter-spacing:-.005em;margin-bottom:.9rem;text-wrap:pretty}
-.mark{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
-.hero p{font-size:1.15rem;color:var(--text-muted);max-width:62ch;line-height:1.6;text-wrap:pretty}
-
-/* Frame */
-.frame p{font-size:1.25rem;line-height:1.6;color:var(--text-strong);max-width:56ch;text-wrap:pretty}
-.frame p + p{margin-top:1.1rem;font-size:1.05rem;color:var(--text-muted)}
-
-/* Services — numbered sequence, no cards */
-.section-head{margin-bottom:1.75rem}
-.section-head h2{font-size:2rem;font-weight:500}
-.section-head p{color:var(--text-muted);font-size:1rem;margin-top:.4rem;max-width:58ch;text-wrap:pretty}
-.seq{border-top:1px solid var(--line-soft)}
-.seq-item{display:grid;grid-template-columns:3.5rem 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line-soft);align-items:start}
-.seq-num{font-family:var(--font-sans);font-size:.85rem;font-weight:600;color:var(--text-faint);font-variant-numeric:tabular-nums;padding-top:.45rem;transition:color var(--dur-base)}
-.seq-item:hover .seq-num{color:var(--red)}
-.seq-item h3{font-size:1.3rem;font-weight:500;margin-bottom:.45rem}
-.seq-body{display:flex;flex-direction:column;gap:.85rem}
-.seq-body p{font-size:.96rem;line-height:1.75;color:var(--text-body);max-width:64ch;text-wrap:pretty}
-
-/* About */
-.about h2{font-size:2rem;font-weight:500;margin-bottom:1.25rem}
-.about-body{display:flex;flex-direction:column;gap:1.05rem}
-.about-body p{font-size:1.02rem;line-height:1.8;color:var(--text-body);max-width:62ch;text-wrap:pretty}
-
-/* Fields */
-.fields h2{font-size:2rem;font-weight:500;margin-bottom:1.25rem}
-.fields p{font-size:1.02rem;line-height:1.8;color:var(--text-body);max-width:62ch;text-wrap:pretty}
-.fields p + p{margin-top:1.1rem;font-size:.98rem;color:var(--text-muted)}
-
-/* Close */
-.close-lead{font-size:1.15rem;line-height:1.65;color:var(--text-strong);margin-bottom:1.9rem;max-width:60ch;text-wrap:pretty}
-form{display:flex;flex-direction:column;gap:1rem;max-width:560px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);margin-bottom:.3rem;display:block;font-weight:500}
-input,select,textarea{width:100%;padding:.75rem;background:var(--paper-card);border:1px solid var(--line-soft);border-radius:var(--radius-sm);color:var(--ink);font-family:var(--font-sans);font-size:.92rem;transition:border-color var(--dur-base)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
-textarea{min-height:110px;resize:vertical}
-button{background:var(--red);color:var(--paper);padding:.85rem 1.8rem;border:none;border-radius:var(--radius-sm);font-size:.92rem;font-weight:600;font-family:var(--font-sans);cursor:pointer;transition:background var(--dur-base);margin-top:.25rem;align-self:flex-start}
-button:hover{background:var(--red-bright)}
-button:active{background:var(--red-deep)}
-.form-error{color:var(--red);font-family:var(--font-sans);font-size:.85rem;max-width:60ch}
-.form-error a{color:inherit;font-weight:500}
-.sent{padding:1.25rem 0;max-width:60ch}
-.sent-head{font-size:1.5rem;color:var(--text-strong);font-style:normal}
-.sent p + p{margin-top:.6rem;color:var(--text-body)}
-.alt{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line-soft);max-width:560px}
-.alt p{color:var(--text-muted);font-size:.85rem}
-.alt a{text-decoration:none;font-weight:500;font-family:var(--font-sans)}
-.alt a:hover{text-decoration:underline}
-
-/* Footer — ink colophon band */
-.site-footer{padding:1.5rem 5%;background:var(--ink)}
-.site-footer p{color:var(--text-on-ink-muted);font-family:var(--font-sans);font-size:.8rem}
-
-/* Scroll reveal — gated on a visible end state */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-@media (max-width:900px){
-  .row{grid-template-columns:1fr}
-  .seq-item{grid-template-columns:2.5rem 1fr;gap:1rem}
-  .nav a:not(.cta){display:none}
-  .hero h1{font-size:2.2rem}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  /* In a wide window the column sits as a text block sits on a right-hand
+     page: the left margin takes a third of the spare width and the right
+     margin takes the rest. */
+  padding: clamp(48px, 10vw, 136px) var(--side) clamp(64px, 10vw, 136px);
+  padding-left: max(var(--side), (100vw - var(--measure)) / 3);
+  background: #ffffff;
+  color: #000000;
+  /* The faces after EB Garamond stand in while it loads, or if it never
+     does. They are close to it in width and x-height, so the lines move
+     little when it arrives. */
+  font: clamp(20px, 5.4vw, 23px)/1.5 'EB Garamond', Garamond, 'Hoefler Text', 'Times New Roman', Times, serif;
+  /* Figures fitted to their own widths, as in running text. The font's
+     default sets every figure on one width, for tables. */
+  font-variant-numeric: proportional-nums;
+}
+main {
+  max-width: var(--measure);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+h1 {
+  position: relative;
+  margin: 0 0 0.7em;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+/* A serviceberry blossom on the "i" of the name: five narrow petals in a
+   thin line round the dot. The name stays plain text and the blossom is
+   drawn over the dot of the i. An invisible "R" at the start of the line
+   carries it to where the i begins, in whichever font is in use. From there
+   the centre of the dot is 0.124em across and 0.169em above the x-height
+   (measured in EB Garamond), and the drawing is 0.34em square. */
+.flower {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.flower::before {
+  content: "R";
+  visibility: hidden;
+}
+.flower svg {
+  position: relative;
+  bottom: calc(1ex + 0.169em - 0.17em);
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: calc(0.124em - 0.17em);
+}
+h2 {
+  margin: 1.2em 0 0;
+  font: inherit;
+}
+p {
+  margin: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+li {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+p,
+li {
+  /* Where the browser can, it keeps a last line from holding one word, such
+     as a year alone under its entry. */
+  text-wrap: pretty;
+}
+ul + p {
+  margin-top: 1.2em;
+}
+a {
+  color: inherit;
+  text-decoration-color: #8f8f8f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover,
+a:focus-visible {
+  text-decoration-color: #000000;
+}
+/* The focus ring sits close, so that it does not run into the words on
+   either side. */
+a:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+cite {
+  font-style: italic;
+}
+cite i {
+  font-style: normal;
+}
+.nowrap {
+  white-space: nowrap;
+}
+/* The line over the books holds two words, "edited" and "indexed". Each is the
+   label of a radio button that sits off screen. The word in use reads as plain
+   text, the other reads as a link, and the list that is not chosen is hidden.
+   No script. */
+.pick {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+label {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #8f8f8f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+label:hover {
+  text-decoration-color: #000000;
+}
+#pick-edited:checked ~ h2 label[for="pick-edited"],
+#pick-indexed:checked ~ h2 label[for="pick-indexed"] {
+  text-decoration: none;
+  cursor: default;
+}
+#pick-edited:focus-visible ~ h2 label[for="pick-edited"],
+#pick-indexed:focus-visible ~ h2 label[for="pick-indexed"] {
+  outline: 2px solid #000000;
+  outline-offset: 1px;
+}
+#pick-edited:checked ~ #indexed,
+#pick-indexed:checked ~ #edited {
+  display: none;
+}
+/* On paper: book sizes, one sheet, and no underlines, since a printed title
+   cannot be followed. The line over the list names only the list that is
+   printed. */
+@media print {
+  @page {
+    margin: 0.85in 1.25in;
+  }
+  body {
+    padding: 0;
+    font-size: 11pt;
+    line-height: 15pt;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  a {
+    text-decoration: none;
+  }
+  li {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  ul + p {
+    break-before: avoid;
+  }
+  .or,
+  #pick-edited:checked ~ h2 label[for="pick-indexed"],
+  #pick-indexed:checked ~ h2 label[for="pick-edited"] {
+    display: none;
+  }
 }
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="wordmark">Rio Hartwell</div>
-    <nav class="nav">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#fields">Fields</a>
-      <a href="#contact" class="cta">Contact Me</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="inner">
-    <h1>Manuscripts into <span class="mark">books.</span></h1>
-    <p>I work with humanities and social science scholars on academic books, usually across several stages of one project and often over years.</p>
-  </div>
-</section>
-
-<section class="frame band reveal">
-  <div class="inner">
-    <p>Most editors take one stage of a book. I take the whole arc: proposal, development, peer review, copyedit, proofs, index. By the time I'm building your index, I've read the book more times than anyone but you.</p>
-    <p>I work to press schedules and tenure clocks, and I plan backward from the dates that matter.</p>
-  </div>
-</section>
-
-<section class="services reveal" id="services">
-  <div class="inner">
-    <div class="section-head">
-      <h2>Services</h2>
-      <p>Four stages, in the order a book meets them.</p>
-    </div>
-    <div class="seq">
-      <article class="seq-item">
-        <div class="seq-num">01</div>
-        <div>
-          <h3>Book Proposal Development</h3>
-          <div class="seq-body">
-            <p>A proposal has to do two things at once: convince an acquisitions editor there's a book here, and convince them it's a book for their list. I work on the framing, the field positioning, the sample chapters, and the cover letter. I'll help you get years of research down to two sentences an editor can repeat in an acquisitions meeting.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">02</div>
-        <div>
-          <h3>Manuscript Editing</h3>
-          <div class="seq-body">
-            <p>Development first: what the book is claiming, where the argument goes slack, which chapter is carrying weight the others should be sharing. Then line editing, sentence by sentence, working from your own words rather than replacing them with mine.</p>
-            <p>Much of my work is with scholars across Latin America and Europe, most often those writing in English out of Spanish, Portuguese, or French. For scholars writing in English as an additional language, what usually needs attention is syntax carried over from the first language, not vocabulary or fluency. I also know how tenure and publication requirements differ from one national system to another.</p>
-            <p>You get an editorial memo that lays out the revision plan in the order you'd do the work, with the changes that unlock other changes first. And you get a manuscript edited throughout: line work in the text, comments in the margins wherever the decision is yours to make.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">03</div>
-        <div>
-          <h3>Peer Review and Revision</h3>
-          <div class="seq-body">
-            <p>Two readers' reports come back and they don't agree. I help you sort what's binding from what's advisory, decide where to concede and where to hold your ground, and draft the response letter that goes back to the press. Then I work with you on the revisions themselves.</p>
-          </div>
-        </div>
-      </article>
-      <article class="seq-item">
-        <div class="seq-num">04</div>
-        <div>
-          <h3>Copyediting, Proofreading, and Indexing</h3>
-          <div class="seq-body">
-            <p>Copyedits to press style, press-ready proofs, and indexes for scholarly and trade nonfiction. The press assigns a copyeditor after acceptance, but a manuscript that arrives clean at submission gives a reviewer one less reason to hesitate. An index is a reading of the book, not a list of its nouns. It should hold the arguments, not only the terms.</p>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="about band reveal" id="about">
-  <div class="inner">
-    <h2>About</h2>
-    <div class="about-body">
-      <p>I'm Rio Hartwell. Before I went freelance I worked in acquisitions at Boydell &amp; Brewer, reading proposals and deciding which ones went forward. That's still how I read a manuscript: with an eye on what an acquisitions editor, a peer reviewer, and eventually a reader will make of it. Those are the three people a book has to get past, in that order.</p>
-      <p>I came to editing through my own scholarship. I did doctoral work in American history at Arizona State, so I know the state most projects come to me in: years of research, and no reader yet who can tell the author what the book is. That's where I come in.</p>
-      <p>All of my work comes by referral, one author sending the next. Often that means several faculty in the same department, then several departments at the same university. The referrals cross borders, too: much of my work now is with scholars in Latin America and across Europe. It's why I pay attention to how differently tenure and publication requirements work from one national system to another, and why a manuscript written in English out of Spanish, Portuguese, or French gets edited for the syntax it carried over, not for the author's English.</p>
-      <p>I trained in the University of Chicago's Editing and Publishing program. The rest came from the books, six years of them now, most for university presses.</p>
-      <p>What I want is for the book to be better than it would have been, and for you to know at every stage what happens next: what the press needs, what the reviewers mean, what the tenure clock allows. You do the scholarship. I keep the book moving.</p>
-    </div>
-  </div>
-</section>
-
-<section class="fields reveal" id="fields">
-  <div class="inner">
-    <h2>Fields</h2>
-    <p>Books I've worked on are published or under contract with Cambridge, Chicago, Columbia, Illinois, NYU, Oxford, Rochester, and Yale.</p>
-    <p>Ethnography and forced migration. Latin American politics and policing. Religious studies and rhetoric. Postwar US Black history and social movements. Native American and Indigenous studies. Late-twentieth-century art history and visual culture, music and sound studies, literary and American studies, history of medicine, Jewish studies, and African and diasporic studies.</p>
-  </div>
-</section>
-
-<section class="close band reveal" id="contact">
-  <div class="inner">
-    <p class="close-lead">Send me a chapter and tell me where you are with the book. I'll read it and send back a page on what I'd do with it, along with options for scope and cost. I work on a flat project fee.</p>
-
-    <form id="inquiry" action="https://formspree.io/f/mvzqeeel" method="POST">
-      <input type="hidden" name="_subject" value="Manuscript inquiry — rio-hartwell.com" />
-      <div class="row">
-        <div>
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" required />
-        </div>
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
-        </div>
-      </div>
-      <div>
-        <label for="stage">Where you are with the book</label>
-        <select id="stage" name="stage">
-          <option value="">Select one...</option>
-          <option>Book Proposal Development</option>
-          <option>Manuscript Editing</option>
-          <option>Peer Review and Revision</option>
-          <option>Copyediting, Proofreading, and Indexing</option>
-          <option>Other / Not sure</option>
-        </select>
-      </div>
-      <div>
-        <label for="message">Tell me about the book</label>
-        <textarea id="message" name="message" placeholder="Field, stage, word count, and any dates you're working toward."></textarea>
-      </div>
-      <button type="submit">Send Message</button>
-      <p class="form-error" id="formError" hidden>That didn't send. Please try again, or write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
-    </form>
-
-    <div class="sent" id="sent" hidden>
-      <p class="sent-head" id="sentHead">Thank you.</p>
-      <p>Your message is with me and I'll be in touch shortly. If you'd rather add anything in the meantime, write to me directly at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a>.</p>
-    </div>
-
-    <div class="alt">
-      <p>Prefer email? Reach me at <a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="inner">
-    <p>&copy; 2026 Rio Hartwell Editorial. All rights reserved.</p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  // Scroll reveal
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Inquiry form — posts to Formspree in the background so the visitor
-  // stays on the page. The form also carries action/method, so if this
-  // script never runs the browser falls back to a normal POST.
-  var form = document.getElementById('inquiry');
-  var sent = document.getElementById('sent');
-  var sentHead = document.getElementById('sentHead');
-  var formError = document.getElementById('formError');
-  var button = form.querySelector('button[type="submit"]');
-
-  form.addEventListener('submit', function (e) {
-    if (!window.fetch || !window.FormData) return; // let the native POST carry it
-    e.preventDefault();
-
-    var name = form.name.value.trim();
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    formError.hidden = true;
-
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function (res) {
-      if (!res.ok) throw new Error('Formspree responded ' + res.status);
-      sentHead.textContent = 'Thank you, ' + name.split(' ')[0] + '.';
-      form.hidden = true;
-      sent.hidden = false;
-    }).catch(function () {
-      button.disabled = false;
-      button.textContent = 'Send Message';
-      formError.hidden = false;
-    });
-  });
-})();
-</script>
+<main>
+<h1><span class="flower" aria-hidden="true"><svg viewBox="-17 -17 34 34" focusable="false"><g fill="none" stroke="#555555" stroke-width="0.9" stroke-linejoin="round"><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(0)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(72)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(144)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(216)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(288)"/></g><circle r="5.8"/></svg></span>Rio Hartwell</h1>
+<p>I’m a nonfiction book editor. I collaborate with authors on the book they want to write. I also advise clients on the publishing process, from choosing a press to navigating peer review. I understand the pressures of tenure and help my clients meet their deadlines.</p>
+<p>In other iterations of my life, I have been an acquisitions editor for <span class="nowrap">Boydell &amp;</span> Brewer and a doctoral candidate in history at Arizona State University. I earned a professional certificate in publishing and editing from the University of Chicago, and I remain a devotee of the <cite>Manual</cite>. I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
+<input class="pick" type="radio" name="books" id="pick-edited" aria-label="Books I’ve edited" checked>
+<input class="pick" type="radio" name="books" id="pick-indexed" aria-label="Books I’ve indexed">
+<h2>Some of the books I’ve <span class="nowrap"><label for="pick-edited">edited</label><span class="or"> / </span><label for="pick-indexed">indexed</label></span></h2>
+<ul id="edited">
+<li>Jane E. Calvert, <a href="https://global.oup.com/academic/product/penman-of-the-founding-9780197541692"><cite>Penman of the Founding: A Biography of John Dickinson</cite></a> (Oxford University Press, 2024)</li>
+<li>Céline Frigau Manning, <cite>Ecstatic Sounds: Music, Hypnosis and Medicine in the Nineteenth Century</cite> (University of Chicago Press, forthcoming)</li>
+<li>Rachel Haidu, <a href="https://press.uchicago.edu/ucp/books/book/chicago/E/bo185079793.html"><cite>Each One Another: The Self in Contemporary Art</cite></a> (University of Chicago Press, 2023)</li>
+<li>Rolf Norsen, <a href="https://boydellandbrewer.com/9781648250859/clement-janequin/"><cite>Clément Janequin: French Composer at the Dawn of Music Publishing</cite></a> (University of Rochester Press, 2024)</li>
+<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
+<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
+<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
+</ul>
+<ul id="indexed">
+<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> (Cambridge University Press, 2022)</li>
+<li>Katrina Smith Korfmacher, <a href="https://mitpress.mit.edu/books/bridging-silos"><cite>Bridging Silos: Collaborating for Environmental Health and Justice in Urban Communities</cite></a> (MIT Press, 2019)</li>
+<li>Alessandra La Rocca Link, <a href="https://global.oup.com/academic/product/the-iron-horse-in-indian-country-9780197674390"><cite>The Iron Horse in Indian Country: Native Americans and Railroads in the US West</cite></a> (Oxford University Press, 2025)</li>
+<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
+<li>Nora L. Rubel and Brett Krutzsch, eds., <a href="https://www.rutgersuniversitypress.org/blessings-beyond-the-binary/9781978838796"><cite>Blessings Beyond the Binary: <i>Transparent</i> and the Queer Jewish Family</cite></a> (Rutgers University Press, 2024)</li>
+<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
+<li>Sabrina Thomas, <a href="https://www.nebraskapress.unl.edu/nebraska/9781496200549/scars-of-war/"><cite>Scars of War: The Politics of Paternity and Responsibility for the Amerasians of Vietnam</cite></a> (University of Nebraska Press, 2021)</li>
+<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
+</ul>
+<p><a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
+</main>
 </body>
 </html>
