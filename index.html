@@ -53,12 +53,12 @@ h1 {
   line-height: 1.15;
   letter-spacing: 0.02em;
 }
-/* A small wildflower on the "i" of the name. The name stays plain text and
-   the flower is drawn over the dot of the i. An invisible "R" at the start
-   of the line carries the flower to where the i begins, in whichever font is
-   in use. From there the centre of the dot is 0.124em across and 0.169em
-   above the x-height (measured in EB Garamond), and the drawing is 0.3em
-   square. */
+/* A serviceberry blossom on the "i" of the name: five narrow petals in a
+   thin line round the dot. The name stays plain text and the blossom is
+   drawn over the dot of the i. An invisible "R" at the start of the line
+   carries it to where the i begins, in whichever font is in use. From there
+   the centre of the dot is 0.124em across and 0.169em above the x-height
+   (measured in EB Garamond), and the drawing is 0.34em square. */
 .flower {
   position: absolute;
   top: 0;
@@ -72,10 +72,10 @@ h1 {
 }
 .flower svg {
   position: relative;
-  bottom: calc(1ex + 0.169em - 0.15em);
-  width: 0.3em;
-  height: 0.3em;
-  margin-left: calc(0.124em - 0.15em);
+  bottom: calc(1ex + 0.169em - 0.17em);
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: calc(0.124em - 0.17em);
 }
 h2 {
   margin: 1.2em 0 0;
@@ -203,7 +203,7 @@ label:hover {
 </head>
 <body>
 <main>
-<h1><span class="flower" aria-hidden="true"><svg viewBox="-15 -15 30 30" focusable="false"><g fill="#d19a00"><circle r="7.2"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(0.00)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(32.73)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(65.45)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(98.18)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(130.91)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(163.64)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(196.36)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(229.09)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(261.82)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(294.55)"/><ellipse cy="-8.9" rx="1.9" ry="4.3" transform="rotate(327.27)"/></g><circle r="5.8"/></svg></span>Rio Hartwell</h1>
+<h1><span class="flower" aria-hidden="true"><svg viewBox="-17 -17 34 34" focusable="false"><g fill="none" stroke="#555555" stroke-width="0.9" stroke-linejoin="round"><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(0)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(72)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(144)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(216)"/><path d="M-0.9,-5 C-3.1,-9 -3.1,-13.4 0,-16.0 C3.1,-13.4 3.1,-9 0.9,-5 Z" transform="rotate(288)"/></g><circle r="5.8"/></svg></span>Rio Hartwell</h1>
 <p>I’m a nonfiction editor. I collaborate with authors on the book they want to write. I also advise clients on the publishing process, from choosing a press to navigating peer review. I understand the pressures of tenure and help my clients meet their deadlines.</p>
 <p>In other iterations of my life, I have been an acquisitions editor for <span class="nowrap">Boydell &amp;</span> Brewer and a doctoral candidate in history at Arizona State University. I earned a professional certificate in publishing and editing from the University of Chicago, and I remain a devotee of the <cite>Manual</cite>. I live in Rochester, New York, where I write poems and short stories and am <span class="nowrap">re-wilding</span> a fifth of an acre.</p>
 <input class="pick" type="radio" name="books" id="pick-edited" aria-label="Books I’ve edited" checked>
