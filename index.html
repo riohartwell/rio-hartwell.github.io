@@ -120,7 +120,12 @@ ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
+  gap: 0.4em;
+  /* The books are set a little smaller than the paragraphs, and run a little
+     past them on the right, so that the longest entry fits on two lines. In a
+     narrower window the list stops at the side margin. */
+  font-size: 0.87em;
+  width: min(37em, 100vw - 2 * var(--side));
 }
 li {
   padding-left: 1.5em;
@@ -131,6 +136,16 @@ li {
   /* Where the browser can, it keeps a last line from holding one word, such
      as a year alone under its entry. */
   text-wrap: pretty;
+}
+/* The press and year stay together, so an entry breaks before them and not
+   inside them. A phone is too narrow for that. */
+@media (min-width: 600px) {
+  li {
+    text-wrap: wrap;
+  }
+  .press {
+    white-space: nowrap;
+  }
 }
 ul + p {
   margin-top: 1.2em;
@@ -196,7 +211,7 @@ label:hover {
 #pick-indexed:checked ~ #edited {
   display: none;
 }
-/* On paper: book sizes, one sheet, and no underlines, since a printed title
+/* On paper: book sizes and no underlines, since a printed title
    cannot be followed. The line over the list names only the list that is
    printed. */
 @media print {
@@ -213,6 +228,10 @@ label:hover {
   }
   a {
     text-decoration: none;
+  }
+  ul {
+    width: auto;
+    font-size: inherit;
   }
   li {
     break-inside: avoid;
@@ -240,33 +259,33 @@ label:hover {
 <input class="pick" type="radio" name="books" id="pick-indexed" aria-label="Books I’ve indexed">
 <h2>Some of the books I’ve <span class="nowrap"><label for="pick-edited">edited</label><span class="or"> / </span><label for="pick-indexed">indexed</label></span></h2>
 <ul id="edited">
-<li>Zarina Burkadze, <a href="https://boydellandbrewer.com/9781648250439/"><cite>Great Power Competition and the Path to Democracy: The Case of Georgia, 1991–2020</cite></a> (University of Rochester Press, 2022)</li>
-<li>Jane E. Calvert, <a href="https://global.oup.com/academic/product/penman-of-the-founding-9780197541692"><cite>Penman of the Founding: A Biography of John Dickinson</cite></a> (Oxford University Press, 2024)</li>
-<li>Toyin Falola, <a href="https://iupress.org/9780253070555/global-yoruba/"><cite>Global Yorùbá: Regional and Diasporic Networks</cite></a> (Indiana University Press, 2024)</li>
-<li>Toyin Falola and Olajumoke Yacob-Haliso, <a href="https://iupress.org/9780253064417/african-refugees/"><cite>African Refugees</cite></a> (Indiana University Press, 2023)</li>
-<li>Céline Frigau Manning, <cite>Ecstatic Sounds: Music, Hypnosis and Medicine in the Nineteenth Century</cite> (University of Chicago Press, forthcoming)</li>
-<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> (Cambridge University Press, 2022)</li>
-<li>James Grande and Carmel Raz, eds., <a href="https://www.cambridge.org/core/books/sound-and-sense-in-british-romanticism/C12D94BB42796B5768C5A97EE47DBFCE"><cite>Sound and Sense in British Romanticism</cite></a> (Cambridge University Press, 2023)</li>
-<li>Rachel Haidu, <a href="https://press.uchicago.edu/ucp/books/book/chicago/E/bo185079793.html"><cite>Each One Another: The Self in Contemporary Art</cite></a> (University of Chicago Press, 2023)</li>
-<li>David S. Holloway, <a href="https://www.routledge.com/The-End-of-Transgression-in-Japanese-Womens-Writing-Gender-Body-Nation/Holloway/p/book/9781032139845"><cite>The End of Transgression in Japanese Women’s Writing: Gender, Body, Nation</cite></a> (Routledge, 2025)</li>
-<li>Rolf Norsen, <a href="https://boydellandbrewer.com/9781648250859/clement-janequin/"><cite>Clément Janequin: French Composer at the Dawn of Music Publishing</cite></a> (University of Rochester Press, 2024)</li>
-<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
-<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
-<li>A. Joan Saab, <a href="https://www.psupress.org/books/titles/978-0-271-08810-5.html"><cite>Objects of Vision: Making Sense of What We See</cite></a> (Penn State University Press, 2020)</li>
-<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
-<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
+<li>Zarina Burkadze, <a href="https://boydellandbrewer.com/9781648250439/"><cite>Great Power Competition and the Path to Democracy: The Case of Georgia, <span class="nowrap">1991–2020</span></cite></a> <span class="press">(University of Rochester Press, 2022)</span></li>
+<li>Jane E. Calvert, <a href="https://global.oup.com/academic/product/penman-of-the-founding-9780197541692"><cite>Penman of the Founding: A Biography of John Dickinson</cite></a> <span class="press">(Oxford University Press, 2024)</span></li>
+<li>Toyin Falola, <a href="https://iupress.org/9780253070555/global-yoruba/"><cite>Global Yorùbá: Regional and Diasporic Networks</cite></a> <span class="press">(Indiana University Press, 2024)</span></li>
+<li>Toyin Falola and Olajumoke Yacob-Haliso, <a href="https://iupress.org/9780253064417/african-refugees/"><cite>African Refugees</cite></a> <span class="press">(Indiana University Press, 2023)</span></li>
+<li>Céline Frigau Manning, <cite>Ecstatic Sounds: Music, Hypnosis and Medicine in the Nineteenth Century</cite> <span class="press">(University of Chicago Press, forthcoming)</span></li>
+<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> <span class="press">(Cambridge University Press, 2022)</span></li>
+<li>James Grande and Carmel Raz, eds., <a href="https://www.cambridge.org/core/books/sound-and-sense-in-british-romanticism/C12D94BB42796B5768C5A97EE47DBFCE"><cite>Sound and Sense in British Romanticism</cite></a> <span class="press">(Cambridge University Press, 2023)</span></li>
+<li>Rachel Haidu, <a href="https://press.uchicago.edu/ucp/books/book/chicago/E/bo185079793.html"><cite>Each One Another: The Self in Contemporary Art</cite></a> <span class="press">(University of Chicago Press, 2023)</span></li>
+<li>David S. Holloway, <a href="https://www.routledge.com/The-End-of-Transgression-in-Japanese-Womens-Writing-Gender-Body-Nation/Holloway/p/book/9781032139845"><cite>The End of Transgression in Japanese Women’s Writing: Gender, Body, Nation</cite></a> <span class="press">(Routledge, 2025)</span></li>
+<li>Rolf Norsen, <a href="https://boydellandbrewer.com/9781648250859/clement-janequin/"><cite>Clément Janequin: French Composer at the Dawn of Music Publishing</cite></a> <span class="press">(University of Rochester Press, 2024)</span></li>
+<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> <span class="press">(Columbia University Press, 2026)</span></li>
+<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> <span class="press">(University of Texas Press, 2023)</span></li>
+<li>A. Joan Saab, <a href="https://www.psupress.org/books/titles/978-0-271-08810-5.html"><cite>Objects of Vision: Making Sense of What We See</cite></a> <span class="press">(Penn State University Press, 2020)</span></li>
+<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> <span class="press">(Cambridge University Press, 2026)</span></li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> <span class="press">(Yale University Press, 2027)</span></li>
 </ul>
 <ul id="indexed">
-<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> (Cambridge University Press, 2022)</li>
-<li>James Grande and Carmel Raz, eds., <a href="https://www.cambridge.org/core/books/sound-and-sense-in-british-romanticism/C12D94BB42796B5768C5A97EE47DBFCE"><cite>Sound and Sense in British Romanticism</cite></a> (Cambridge University Press, 2023)</li>
-<li>Katrina Smith Korfmacher, <a href="https://mitpress.mit.edu/books/bridging-silos"><cite>Bridging Silos: Collaborating for Environmental Health and Justice in Urban Communities</cite></a> (MIT Press, 2019)</li>
-<li>Alessandra La Rocca Link, <a href="https://global.oup.com/academic/product/the-iron-horse-in-indian-country-9780197674390"><cite>The Iron Horse in Indian Country: Native Americans and Railroads in the US West</cite></a> (Oxford University Press, 2025)</li>
-<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> (Columbia University Press, 2026)</li>
-<li>Nora L. Rubel and Brett Krutzsch, eds., <a href="https://www.rutgersuniversitypress.org/blessings-beyond-the-binary/9781978838796"><cite>Blessings Beyond the Binary: <i>Transparent</i> and the Queer Jewish Family</cite></a> (Rutgers University Press, 2024)</li>
-<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> (University of Texas Press, 2023)</li>
-<li>Sabrina Thomas, <a href="https://www.nebraskapress.unl.edu/nebraska/9781496200549/scars-of-war/"><cite>Scars of War: The Politics of Paternity and Responsibility for the Amerasians of Vietnam</cite></a> (University of Nebraska Press, 2021)</li>
-<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> (Cambridge University Press, 2026)</li>
-<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> (Yale University Press, 2027)</li>
+<li>Laura Gamboa, <a href="https://www.cambridge.org/core/books/resisting-backsliding/0CAF1D8061C35E8A5824577705B9437A"><cite>Resisting Backsliding: Opposition Strategies against the Erosion of Democracy</cite></a> <span class="press">(Cambridge University Press, 2022)</span></li>
+<li>James Grande and Carmel Raz, eds., <a href="https://www.cambridge.org/core/books/sound-and-sense-in-british-romanticism/C12D94BB42796B5768C5A97EE47DBFCE"><cite>Sound and Sense in British Romanticism</cite></a> <span class="press">(Cambridge University Press, 2023)</span></li>
+<li>Katrina Smith Korfmacher, <a href="https://mitpress.mit.edu/books/bridging-silos"><cite>Bridging Silos: Collaborating for Environmental Health and Justice in Urban Communities</cite></a> <span class="press">(MIT Press, 2019)</span></li>
+<li>Alessandra La Rocca Link, <a href="https://global.oup.com/academic/product/the-iron-horse-in-indian-country-9780197674390"><cite>The Iron Horse in Indian Country: Native Americans and Railroads in the US West</cite></a> <span class="press">(Oxford University Press, 2025)</span></li>
+<li>Nora L. Rubel, <a href="https://cup.columbia.edu/book/recipes-for-the-melting-pot/9780231566162/"><cite>Recipes for the Melting Pot: The Lives of the “Settlement Cook Book”</cite></a> <span class="press">(Columbia University Press, 2026)</span></li>
+<li>Nora L. Rubel and Brett Krutzsch, eds., <a href="https://www.rutgersuniversitypress.org/blessings-beyond-the-binary/9781978838796"><cite>Blessings Beyond the Binary: <i>Transparent</i> and the Queer Jewish Family</cite></a> <span class="press">(Rutgers University Press, 2024)</span></li>
+<li>Jason Ruiz, <a href="https://utpress.utexas.edu/9781477328194/narcomedia/"><cite>Narcomedia: Latinidad, Popular Culture, and America’s War on Drugs</cite></a> <span class="press">(University of Texas Press, 2023)</span></li>
+<li>Sabrina Thomas, <a href="https://www.nebraskapress.unl.edu/nebraska/9781496200549/scars-of-war/"><cite>Scars of War: The Politics of Paternity and Responsibility for the Amerasians of Vietnam</cite></a> <span class="press">(University of Nebraska Press, 2021)</span></li>
+<li>Guillermo Trejo, Lucía Tiscornia, and Juan Albarracín, <a href="https://www.cambridge.org/core/books/accountability-shock/18DEC6D8061385276056F15D2A88BA32"><cite>Accountability Shock: Why Transitional Justice Prevents Criminal Wars in New Democracies</cite></a> <span class="press">(Cambridge University Press, 2026)</span></li>
+<li>Stewart Weaver, <a href="https://yalebooks.yale.edu/book/9780300282856/magnetic/"><cite>Magnetic: <i>Erebus</i> and <i>Terror</i> and the Last Great Voyage of the Age of Sail</cite></a> <span class="press">(Yale University Press, 2027)</span></li>
 </ul>
 <p><a href="mailto:riohartwell@gmail.com">riohartwell@gmail.com</a></p>
 </main>
